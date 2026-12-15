@@ -2,20 +2,19 @@ class Solution {
     public int maxFrequency(int[] nums, int k) {
         Arrays.sort(nums);
 
-        long sum = 0;
         int left = 0;
-        int answer = 1;
+        long sum = 0;
+        int maxFreq = 0;
 
         for (int right = 0; right < nums.length; right++) {
-
-            sum += nums[right];
+            sum = sum + nums[right];
 
             while ((long) nums[right] * (right - left + 1) - sum > k) {
-                sum -= nums[left];
+                sum = sum - nums [left];
                 left++;
             }
-            answer = Math.max(answer, right - left + 1);
+            maxFreq = Math.max(maxFreq, right - left + 1);
         }
-        return answer;
+        return maxFreq;
     }
 }
