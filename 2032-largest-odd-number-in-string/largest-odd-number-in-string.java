@@ -14,6 +14,9 @@ class Solution {
             return "";
         }
         int left = 0;
+        while (left <= right && num.charAt(left) == 0) {
+            left++;
+        }
         return num.substring(left, right + 1);
     }
 }
