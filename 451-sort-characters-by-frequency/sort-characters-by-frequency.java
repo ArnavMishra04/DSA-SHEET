@@ -12,10 +12,11 @@ class Solution {
 
         StringBuilder sb = new StringBuilder();
 
-        for (char ch : list) {
+        for (int i = 0; i < list.size(); i++) {
+            char ch = list.get(i);
             int freq = map.get(ch);
 
-            for (int i = 0; i < freq; i++) {
+            for (int j = 0; j < freq; j++) {
                 sb.append(ch);
             }
         }
